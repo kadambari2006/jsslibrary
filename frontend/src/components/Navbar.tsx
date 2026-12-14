@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   Bell,
-  BookOpen,
   Compass,
   LayoutDashboard,
   Library,
@@ -48,8 +47,8 @@ export const Navbar: React.FC = () => {
       <header className="sticky top-0 z-40 bg-[#064E3B] text-white border-b border-[#C89B3C]/25 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-[#043927] border border-[#C89B3C]/50 flex items-center justify-center shadow-inner group-hover:border-[#C89B3C] transition-colors">
-              <BookOpen className="w-5 h-5 text-[#F6EBD0]" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#043927] border border-[#C89B3C]/50 flex items-center justify-center shadow-inner group-hover:border-[#C89B3C] transition-colors">
+              <img src="/logo.jpg" alt="BOOKBRIDGE" className="w-full h-full object-cover" />
             </div>
             <div>
               <div className="flex items-center gap-2">

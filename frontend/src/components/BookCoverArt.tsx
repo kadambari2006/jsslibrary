@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BookOpen } from 'lucide-react';
 
 interface BookCoverArtProps {
@@ -22,10 +22,28 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
   accentColor = '#064E3B',
   compact = false,
 }) => {
-  if (coverImageUrl) {
+  const [imgError, setImgError] = useState(false);
+
+  if (coverImageUrl && !imgError) {
     return (
-      <div className="relative w-full h-full overflow-hidden bg-[#123529]">
-        <img src={coverImageUrl} alt={title} className="w-full h-full object-cover" />
+      <div
+        className="relative w-full h-full overflow-hidden flex items-center justify-center p-2"
+        style={{
+          background: `linear-gradient(155deg, ${accentColor} 0%, #032B20 100%)`,
+        }}
+      >
+        <img
+          src={coverImageUrl}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-35 pointer-events-none"
+        />
+        <img
+          src={coverImageUrl}
+          alt={title}
+          onError={() => setImgError(true)}
+          className="relative z-10 max-h-full max-w-full object-contain rounded shadow-md"
+        />
       </div>
     );
   }

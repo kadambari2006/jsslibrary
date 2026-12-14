@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
 
@@ -260,9 +261,11 @@ def seed_database_if_empty(db: Session):
         db.flush()
         students_by_usn[usn] = st
 
-    # 4. Create 42 Starter Books + Physical Copies (no invented ISBNs, years, editions, or cover URLs)
+    # 4. Create 42 Starter Books + Physical Copies
     books_by_title = {}
     for idx, (title, author, dept_code, sem, subject, desc, shelf, copy_count) in enumerate(STARTER_BOOKS, start=1):
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:45]
+        cover_url = f"/covers/{idx:02d}-{dept_code.lower()}-{slug}.jpg"
         book = Book(
             title=title,
             author=author,
@@ -274,7 +277,7 @@ def seed_database_if_empty(db: Session):
             semester=sem,
             subject=subject,
             description=desc,
-            cover_image_url=None,
+            cover_image_url=cover_url,
             shelf_number=shelf,
             metadata_verified=False,
             total_copies=copy_count,

@@ -156,8 +156,13 @@ export const AuthPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="lg:col-span-5 bg-[#064E3B] text-white rounded-2xl p-7 shadow-xl border border-[#C89B3C]/30"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C89B3C]/20 border border-[#C89B3C]/40 text-[#F6EBD0] text-xs font-semibold mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Interactive Demo Accounts
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#C89B3C]/50 shadow-sm shrink-0">
+              <img src="/logo.jpg" alt="BOOKBRIDGE" className="w-full h-full object-cover" />
+            </div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C89B3C]/20 border border-[#C89B3C]/40 text-[#F6EBD0] text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5" /> Interactive Demo Accounts
+            </div>
           </div>
           <h1 className="font-editorial text-2xl font-bold text-[#FAF7F2]">
             Welcome to BOOKBRIDGE

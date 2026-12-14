@@ -33,12 +33,12 @@ def test_seeded_catalogue_and_departments(client):
     assert len(depts) == 10
     books = client.get("/api/books").json()
     assert len(books) >= 40
-    # Verify no invented ISBNs, years, editions, or cover URLs on seeded starter entries
+    # Verify no invented ISBNs, years, or editions on seeded starter entries, and local cover paths are set
     seeded = [b for b in books if b["is_demo"]]
     assert all(b["isbn"] is None for b in seeded)
     assert all(b["publication_year"] is None for b in seeded)
     assert all(b["edition"] is None for b in seeded)
-    assert all(b["cover_image_url"] is None for b in seeded)
+    assert all(b["cover_image_url"] and b["cover_image_url"].startswith("/covers/") for b in seeded)
 
 
 def test_student_registration_login_and_rbac(client):

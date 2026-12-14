@@ -30,8 +30,11 @@ export function App() {
           </main>
           <footer className="bg-[#043927] text-[#CBE7DC] border-t border-[#C89B3C]/25 py-6 px-4 text-xs">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-              <div>
-                <span className="font-editorial font-bold text-[#FAF7F2]">BOOKBRIDGE</span> — One Library. Every Branch. Unlimited Knowledge.
+              <div className="flex items-center gap-2">
+                <img src="/logo.jpg" alt="BOOKBRIDGE" className="w-5 h-5 rounded object-cover border border-[#C89B3C]/40" />
+                <span>
+                  <span className="font-editorial font-bold text-[#FAF7F2]">BOOKBRIDGE</span> — One Library. Every Branch. Unlimited Knowledge.
+                </span>
               </div>
               <div className="text-[#9EC4B6]">
                 14-Day Standard Loan • ₹10/Day Late Return Fine • Verified Book Exchange
