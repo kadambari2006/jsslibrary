@@ -1,8 +1,10 @@
 import asyncio
 from contextlib import asynccontextmanager
+from pathlib import Path
 import threading
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import IS_VERCEL, UPLOAD_DIR
@@ -106,3 +108,22 @@ def health_check():
         "tagline": "One Library. Every Branch. Unlimited Knowledge.",
         "environment": "vercel" if IS_VERCEL else "local",
     }
+
+
+FRONTEND_DIST_DIR = (Path(__file__).resolve().parent.parent.parent / "frontend" / "dist").resolve()
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_frontend_spa(full_path: str):
+    if full_path.startswith("api/") or full_path == "api" or full_path.startswith("uploads/"):
+        raise HTTPException(status_code=404, detail="Not Found")
+    if not FRONTEND_DIST_DIR.is_dir():
+        raise HTTPException(status_code=404, detail="Frontend build not found")
+    if full_path:
+        candidate = (FRONTEND_DIST_DIR / full_path).resolve()
+        if candidate.is_relative_to(FRONTEND_DIST_DIR) and candidate.is_file():
+            return FileResponse(candidate)
+    index_file = FRONTEND_DIST_DIR / "index.html"
+    if index_file.is_file():
+        return FileResponse(index_file)
+    raise HTTPException(status_code=404, detail="Frontend index.html not found")
